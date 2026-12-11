@@ -1,0 +1,6 @@
+package com.olgun.silinen;
+import android.service.notification.*; import android.app.Notification; import android.os.Bundle; import org.json.*;
+public class Listener extends NotificationListenerService {
+ public void onNotificationPosted(StatusBarNotification s){ if(!s.getPackageName().equals("com.whatsapp") && !s.getPackageName().equals("com.whatsapp.w4b"))return; Notification n=s.getNotification(); if((n.flags & Notification.FLAG_GROUP_SUMMARY)!=0)return; Bundle b=n.extras; CharSequence t=b.getCharSequence(Notification.EXTRA_TEXT), h=b.getCharSequence(Notification.EXTRA_TITLE); if(t==null || t.length()==0)return;
+ try { android.content.SharedPreferences p=getSharedPreferences("messages",0); JSONArray a=new JSONArray(p.getString("rows","[]")); JSONObject o=new JSONObject(); o.put("title",h==null?"WhatsApp":h.toString()); o.put("text",t.toString()); o.put("time",s.getPostTime()); if(a.length()>0){JSONObject last=a.getJSONObject(a.length()-1); if(last.optString("title").equals(o.optString("title")) && last.optString("text").equals(o.optString("text")) && Math.abs(last.optLong("time")-s.getPostTime())<30000)return;} a.put(o); while(a.length()>2000)a.remove(0); p.edit().putString("rows",a.toString()).apply(); }catch(Exception e){android.util.Log.e("Silinen","save",e);} }
+}
