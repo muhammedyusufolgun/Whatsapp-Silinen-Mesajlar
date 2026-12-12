@@ -9,7 +9,7 @@ import android.widget.*;
 public class MainActivity extends Activity {
  int d(int x){return Math.round(x*getResources().getDisplayMetrics().density);}
  void openHistory(){
-  for(String action:new String[]{"android.settings.NOTIFICATION_HISTORY","android.settings.NOTIFICATION_HISTORY_SETTINGS",Settings.ACTION_NOTIFICATION_SETTINGS,Settings.ACTION_SETTINGS}){
+  for(String action:new String[]{"android.settings.NOTIFICATION_HISTORY","android.settings.NOTIFICATION_HISTORY_SETTINGS",Settings.ACTION_ALL_APPS_NOTIFICATION_SETTINGS,Settings.ACTION_SETTINGS}){
    try{startActivity(new Intent(action));return;}catch(Exception ignored){}
   }
   Toast.makeText(this,"Ayarlar > Bildirimler > Gelişmiş ayarlar > Bildirim geçmişi",Toast.LENGTH_LONG).show();
